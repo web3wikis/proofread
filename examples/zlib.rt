@@ -1,0 +1,21 @@
+// The top-level theorem of the verified zlib in examples/zlib. The crate is marked total.
+// Quoted from Anthropic's Rattle repository (Apache-2.0). Bodies elided.
+
+#![total]
+
+pub fn compress(data: &[u8], level: u8, out: &mut [u8]) -> usize
+    requires { twin.stored_size (length data.now) ≤ length out.old }
+    ensures decodes { twin.decode (take result out.new) ≡ Some data.now }
+    ensures short { result ≤ twin.stored_size (length data.now) }
+    ensures window { take 1 (take result out.new) ≡ [ 0x78 ] }
+{ … }
+
+pub fn decompress(stream: &[u8], out: &mut [u8]) -> Result<usize, Error>
+    ensures {
+        elim result [
+          | Ok n ↦ (n ≤ length out.new) × (twin.decode stream.now ≡ Some (take n out.new))
+          | Err Error.Invalid ↦ twin.decode stream.now ≡ None
+          | Err Error.TooSmall ↦ (all : List ℕ) → twin.decode stream.now ≡ Some all → length out.new < length all
+        ]
+    }
+{ … }

@@ -1,0 +1,16 @@
+// examples/exprc: the generated x86 executable prints what the interpreter returns.
+// Quoted from Anthropic's Rattle repository (Apache-2.0). Bodies elided.
+
+#![total]
+
+pub fn eval(&self) -> u64
+    ensures { word result ≡ twin.eval self.now }
+{ … }
+
+pub fn interpret(expr: &Expr) -> String
+    ensures { result ≡ twin.interpret expr.now }
+{ … }
+
+pub fn compile(expr: Expr) -> Vec<u8>
+    ensures { Prints result (twin.interpret expr) }
+{ … }

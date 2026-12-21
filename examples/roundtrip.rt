@@ -1,0 +1,8 @@
+// Follows from the two zlib contracts with no hand-written proof.
+// Quoted from Anthropic's Rattle repository (Apache-2.0). Bodies elided.
+
+#![total]
+
+fn round_trip(data: &[u8], level: u8) -> Option<Vec<u8>>
+    ensures { result ≡ Some data.now }
+{ … }

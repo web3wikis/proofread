@@ -1,0 +1,18 @@
+{
+  "name": "proofread-rattle",
+  "version": "0.1.0",
+  "description": "Read what Anthropic's Rattle actually proved, in plain English. Explain contracts, and catch a change that quietly weakens a spec.",
+  "type": "module",
+  "bin": { "proofread": "bin/proofread.mjs" },
+  "main": "src/index.js",
+  "exports": { ".": "./src/index.js", "./diff": "./src/diff.js" },
+  "files": ["bin", "src", "skills", "action.yml"],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "site": "node tools/build-site.mjs"
+  },
+  "keywords": ["rattle", "antt", "formal-verification", "anthropic", "contracts", "proofs", "ai-agents", "code-review"],
+  "license": "MIT",
+  "engines": { "node": ">=18" },
+  "repository": { "type": "git", "url": "https://github.com/web3wikis/proofread" }
+}

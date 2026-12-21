@@ -1,0 +1,9 @@
+// The first contract in the Rattle guide.
+// Quoted from Anthropic's Rattle repository (Apache-2.0). Bodies elided.
+
+#[total]
+pub fn max(x: u8, y: u8) -> u8
+    ensures { result ≡ specs.larger x y }
+{
+    if x < y { y } else { x }
+}

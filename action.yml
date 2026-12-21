@@ -1,0 +1,46 @@
+name: Proofread for Rattle
+description: Shows what a pull request does to your Rattle contracts, in plain English, and flags any contract that got weaker.
+author: web3wikis
+branding:
+  icon: edit-3
+  color: red
+inputs:
+  base:
+    description: Git ref or commit to compare against. Defaults to the pull request's base commit.
+    required: false
+    default: ''
+  path:
+    description: Folder to look in for .rt files.
+    required: false
+    default: '.'
+  fail-on-weaker:
+    description: Fail the job when any function now proves less.
+    required: false
+    default: 'false'
+outputs:
+  weaker:
+    description: '"true" when at least one function got weaker.'
+    value: ${{ steps.diff.outputs.weaker }}
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 20
+    - id: diff
+      shell: bash
+      env:
+        PR_BASE: ${{ inputs.base || github.event.pull_request.base.sha }}
+        PR_PATH: ${{ inputs.path }}
+        FAIL_ON_WEAKER: ${{ inputs.fail-on-weaker }}
+      run: |
+        set -euo pipefail
+        if [ -z "$PR_BASE" ]; then echo "No base ref: set the 'base' input." >&2; exit 1; fi
+        git fetch --no-tags --depth=1 origin "$PR_BASE" >/dev/null 2>&1 || true
+        node "$GITHUB_ACTION_PATH/bin/proofread.mjs" diff --git "$PR_BASE" "$PR_PATH" --md > proofread-report.md
+        cat proofread-report.md >> "$GITHUB_STEP_SUMMARY"
+        if grep -q "got weaker" proofread-report.md; then echo "weaker=true" >> "$GITHUB_OUTPUT"; else echo "weaker=false" >> "$GITHUB_OUTPUT"; fi
+        if [ "$FAIL_ON_WEAKER" = "true" ] && grep -q "got weaker" proofread-report.md; then
+          echo "::error title=Proofread::A contract got weaker. See the job summary."
+          exit 1
+        fi

@@ -1,0 +1,13 @@
+// examples/ray_tracer: every scene gives a picture that the physics allows.
+// Quoted from Anthropic's Rattle repository (Apache-2.0). Bodies elided.
+
+#![total]
+
+/// For every scene this ends, doesn't panic, and gives a picture that the spec allows.
+pub fn render<level l>(scene: &Scene) -> Vec<Color>
+where
+    l >= 1,
+    logic l
+    ensures { result ∈ picture (3 ÷ 100_000) net scene.now }
+    total_if { 100 < this-call.lock_limit }
+{ … }

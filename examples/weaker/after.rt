@@ -1,0 +1,20 @@
+// The same file after an edit that still verifies.
+#![total]
+
+pub fn compress(data: &[u8], level: u8, out: &mut [u8]) -> usize
+    requires { twin.stored_size (length data.now) ≤ length out.old }
+    requires { length data.now ≤ 65535 }
+    ensures decodes { twin.decode (take result out.new) ≡ Some data.now }
+    ensures window { take 1 (take result out.new) ≡ [ 0x78 ] }
+{ … }
+
+#[partial]
+pub fn decompress(stream: &[u8], out: &mut [u8]) -> Result<usize, Error>
+    ensures {
+        elim result [
+          | Ok n ↦ n ≤ length out.new
+          | Err Error.Invalid ↦ twin.decode stream.now ≡ None
+          | Err Error.TooSmall ↦ (all : List ℕ) → twin.decode stream.now ≡ Some all → length out.new < length all
+        ]
+    }
+{ … }

@@ -1,0 +1,21 @@
+// tests/programs/vec: no bounds check in at, because every caller proves the index is in range.
+// Quoted from Anthropic's Rattle repository (Apache-2.0). Bodies elided.
+
+impl<T> Vec<T> {
+    #[total]
+    pub fn push(&mut self, value: T)
+        ensures { self.new ≡ self.old ++ [ value ] }
+    { … }
+
+    #[total]
+    pub fn pop(&mut self) -> Option<T>
+        ensures if_empty { result ≡ None → (self.old ≡ []) × (self.new ≡ []) }
+        ensures otherwise_last { (last : T) → result ≡ Some last → self.old ≡ self.new ++ [ last ] }
+    { … }
+
+    #[total]
+    pub fn at(&self, index: usize) -> &T
+        requires { index < length self.now }
+        ensures { specs.IsAt self.now index result.now }
+    { … }
+}

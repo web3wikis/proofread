@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proofread · read what Rattle proved, in plain English</title>
+<meta name="description" content="Anthropic's Rattle proves programs correct down to the x86 bytes. Proofread reads the contracts back in plain English, and flags a change that quietly makes a promise weaker.">
+<meta property="og:title" content="Proofread · read what Rattle proved, in plain English">
+<meta property="og:description" content="Paste a Rattle contract. Get the guarantee in a sentence. Catch the edit that makes a proof prove less.">
+<meta property="og:image" content="https://web3wikis.github.io/proofread/social.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%23f6f1e7'/><path d='M14 46 L32 16 L50 46' fill='none' stroke='%23d23b25' stroke-width='7' stroke-linecap='round' stroke-linejoin='round'/></svg>">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top">
+  <a class="mark" href="#"><span class="caret">⁁</span>Proofread</a>
+  <nav>
+    <a href="#try">Try it</a>
+    <a href="#diff">Is it weaker?</a>
+    <a href="https://github.com/web3wikis/proofread" class="gh">★ Star on GitHub</a>
+  </nav>
+</header>
+
+<section class="hero">
+  <p class="kicker">For Anthropic's Rattle, the verified systems language</p>
+  <h1>They proved it.<br><em>Now read what they proved.</em></h1>
+  <p class="lede">Rattle contracts are written in AnTT, a dependently typed proof language. Proofread reads them back in plain English, and tells you when a change quietly makes a promise weaker.</p>
+  <div class="stage" aria-live="polite">
+    <div class="stage-code"><span class="kw" id="stage-kind">ensures</span> <span id="stage-label" class="lbl"></span>{ <span id="stage-src"></span> }</div>
+    <div class="stage-arrow">⁁</div>
+    <div class="stage-say" id="stage-say"></div>
+    <div class="stage-from" id="stage-from"></div>
+  </div>
+  <div class="ctas">
+    <a class="btn primary" href="#try" data-example="zlib">Read zlib's theorem</a>
+    <a class="btn" href="#diff">Catch a weaker proof</a>
+  </div>
+  <ul class="facts">
+    <li><b>41,429</b> contracted functions in Anthropic's repo</li>
+    <li><b>99.98%</b> of their statements read into English</li>
+    <li><b>10 s</b> for the whole repo, no compiler needed</li>
+  </ul>
+</section>
+
+<section id="try" class="panel">
+  <div class="panel-head">
+    <h2>Explain a contract</h2>
+    <p>Paste any Rattle code. Nothing leaves your browser.</p>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="split">
+    <div class="editor">
+      <div class="ed-bar"><span>source.rt</span><button id="share" class="link">Copy link</button></div>
+      <textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off"></textarea>
+      <p class="ex-note" id="ex-note"></p>
+    </div>
+    <div class="out" id="out"></div>
+  </div>
+</section>
+
+<section id="diff" class="panel alt">
+  <div class="panel-head">
+    <h2>Is it weaker?</h2>
+    <p>A proof still passes when someone, or some agent, makes the contract promise less. Review the promise, not the proof.</p>
+  </div>
+  <div class="split three">
+    <div class="editor"><div class="ed-bar"><span>before.rt</span><button id="load-diff" class="link">Load the example</button></div><textarea id="before" spellcheck="false"></textarea></div>
+    <div class="editor"><div class="ed-bar"><span>after.rt</span></div><textarea id="after" spellcheck="false"></textarea></div>
+  </div>
+  <div class="diff-out" id="diff-out"></div>
+</section>
+
+<section class="panel how">
+  <h2>Use it where you work</h2>
+  <div class="cols">
+    <div><h3>In your terminal</h3><pre>npx github:web3wikis/proofread path/to/crate
+npx github:web3wikis/proofread diff --git main</pre></div>
+    <div><h3>On every pull request</h3><pre>- uses: web3wikis/proofread@v0.1
+  with:
+    base: \${{ github.base_ref }}</pre><p>Posts what the change does to the proofs, weaker ones first.</p></div>
+    <div><h3>In your coding agent</h3><p>Copy <code>skills/proofread</code> into your agent's skills folder. It explains contracts and checks its own edits for weaker specs before you review.</p></div>
+  </div>
+</section>
+
+<footer>
+  <p>Proofread is an independent, unofficial tool. It is not affiliated with or endorsed by Anthropic. Rattle and AnTT are Anthropic's research preview, under Apache-2.0; the examples here are quoted from their repository.</p>
+  <p>Proofread reads contracts. It does not check proofs, and an English sentence is a reading aid, not a substitute for the contract. <a href="https://github.com/web3wikis/proofread">Source on GitHub</a> · MIT</p>
+</footer>
+
+<template id="fn-card">
+  <article class="card">
+    <header><h3 class="fname"></h3><p class="fsum"></p><button class="link save">Save as image</button></header>
+    <div class="groups"></div>
+    <ul class="badges"></ul>
+    <details class="notes"><summary>What the terms mean</summary><dl></dl></details>
+  </article>
+</template>
+<script type="module" src="app.js"></script>
+</body>
+</html>
