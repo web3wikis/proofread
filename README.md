@@ -112,7 +112,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with: { fetch-depth: 0 }
-      - uses: web3wikis/proofread@v0.1
+      - uses: web3wikis/proofread@main
         with:
           fail-on-weaker: true
 ```
